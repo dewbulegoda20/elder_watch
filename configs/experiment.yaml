@@ -1,0 +1,104 @@
+# Experiment configuration for Elder Watch training pipeline.
+# All paths are relative to the project root unless they start with /.
+
+project: elder_watch
+experiment_name: yolov8n_mediapipe_fdd
+
+# Dataset paths
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  yolo_dataset_yaml: data/processed/dataset.yaml
+  datasets:
+    fdd:
+      enabled: true
+      raw_path: data/raw/fdd
+      kaggle_slug: tuyenldvn/falldataset-imvia
+    kfall:
+      enabled: false
+      raw_path: data/raw/kfall
+    caucafall:
+      enabled: false
+      raw_path: data/raw/caucafall
+
+  # Frame extraction
+  fps: 10
+  image_size: 640
+
+  # Train / val / test split ratios
+  split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+  # Augmentation
+  augmentation:
+    horizontal_flip: true
+    brightness_range: [0.6, 1.4]
+    contrast_range: [0.6, 1.4]
+    rotation_degrees: 15
+    scale_range: [0.8, 1.2]
+
+# YOLO model
+yolo:
+  model: yolov8n.pt
+  image_size: 640
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  patience: 10
+  iou_threshold: 0.5
+  conf_threshold: 0.5
+  device: cpu
+  workers: 4
+  pretrained: true
+  freeze_backbone_epochs: 5
+
+# MediaPipe Pose
+pose:
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  model_complexity: 1
+
+# Temporal classifier (sliding window over pose features)
+temporal:
+  window_frames: 10
+  step_frames: 1
+  classifier: random_forest
+  n_estimators: 200
+  max_depth: 10
+  random_state: 42
+
+# Fall decision thresholds
+decision:
+  yolo_conf_threshold: 0.7
+  body_aspect_ratio_threshold: 2.0
+  center_of_mass_threshold: 0.4
+  torso_vertical_angle_threshold: 30
+  knee_hip_angle_threshold: 120
+  consecutive_frames_required: 3
+  inactivity_seconds: 5.0
+
+# Optical flow
+optical_flow:
+  enabled: true
+  method: farneback
+  motion_magnitude_threshold: 2.0
+
+# Output directories
+output:
+  runs_dir: runs
+  train_dir: runs/train
+  eval_dir: runs/eval
+  export_dir: runs/export
+
+# Evaluation
+evaluation:
+  conf_thresholds: [0.3, 0.4, 0.5, 0.6, 0.7]
+  iou_threshold: 0.5
+  generate_plots: true
+  save_confusion_matrix: true
+  save_pr_curve: true
+  fps_benchmark_frames: 200

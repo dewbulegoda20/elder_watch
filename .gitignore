@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+*.log
+runs/
+data/raw/
+data/processed/
+configs/alerts.yaml
+*.pt
+*.tflite
+*.onnx
+*.h5
+.DS_Store

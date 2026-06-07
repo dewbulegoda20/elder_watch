@@ -1,0 +1,20 @@
+# Data pipeline configuration.
+
+image_size: 640
+fps_extraction: 10
+normalize_pixel_range: [0.0, 1.0]
+
+# YOLO label class mapping
+classes:
+  0: person
+  1: fall
+
+augmentation:
+  enabled: true
+  horizontal_flip: true
+  brightness_jitter: 0.3
+  contrast_jitter: 0.3
+  rotation_max_degrees: 15
+  scale_min: 0.8
+  scale_max: 1.2
+  copies_per_sample: 3

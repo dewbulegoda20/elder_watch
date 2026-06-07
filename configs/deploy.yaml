@@ -1,0 +1,27 @@
+# Deployment configuration for Raspberry Pi 5 and TFLite export.
+
+# Quantization
+quantization:
+  method: post_training_quantization
+  dtype: int8
+  calibration_samples: 500
+  representative_data_dir: data/processed/calibration
+
+# TFLite export
+tflite:
+  input_size: 320
+  output_path: runs/export/model_int8.tflite
+
+# Runtime inference settings (Raspberry Pi)
+runtime:
+  camera_index: 0
+  camera_width: 640
+  camera_height: 480
+  inference_image_size: 320
+  target_fps: 20
+  display_preview: true
+  log_detections: true
+  log_db_path: runs/deploy/detections.sqlite
+
+# Alert cooldown (seconds between repeated alerts for same event)
+alert_cooldown_seconds: 30
